@@ -5,4 +5,5 @@ plugins {
     alias(libs.plugins.ksp) apply false
     id("com.google.dagger.hilt.android") version "2.60.1" apply false
     kotlin("plugin.serialization") version "2.2.10" apply false
+    alias(libs.plugins.google.gms.google.services) apply false
 }

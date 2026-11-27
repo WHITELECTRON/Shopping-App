@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.ksp)
     id("com.google.dagger.hilt.android")
     kotlin("plugin.serialization")
+    alias(libs.plugins.google.gms.google.services)
 }
 
 android {
@@ -47,10 +48,14 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
     // Hilt
     implementation("com.google.dagger:hilt-android:2.60.1")
+    implementation(libs.firebase.auth)
+    implementation(libs.googleid)
     ksp("com.google.dagger:hilt-android-compiler:2.60.1")
     implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
     ksp("androidx.hilt:hilt-compiler:1.4.0")

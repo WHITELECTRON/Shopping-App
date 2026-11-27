@@ -1,4 +1,4 @@
-package com.example.shoppingapp.presentation
+package com.example.shoppingapp.presentation.utils
 
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon

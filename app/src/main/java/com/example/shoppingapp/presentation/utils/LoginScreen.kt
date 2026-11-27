@@ -1,4 +1,4 @@
-package com.example.shoppingapp.presentation
+package com.example.shopping.presentation.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -6,8 +6,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,60 +18,38 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.shoppingapp.R
+import com.example.shopping.R
+import com.example.shopping.presentation.utils.CustomTextField
 
 @Composable
-fun SignUpScreen() {
+fun LoginScreen() {
     val context = LocalContext.current
-    var firstName by remember { mutableStateOf("") }
-    var lastName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
-    var phoneNumber by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Sign Up",
+            text = "Log In",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .align(Alignment.Start)
-                .padding(vertical = 16.dp)
+            modifier = Modifier.padding(bottom = 16.dp)
         )
+
         CustomTextField(
-            value = firstName,
-            onValueChange = { firstName = it },
-            label = "First Name",
-            leadingIcon = Icons.Default.Person,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-        )
-        CustomTextField(
-            value = lastName,
-            onValueChange = { lastName = it },
-            label = "Last Name",
-            leadingIcon = Icons.Default.Person,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-        )
-        CustomTextField(
+
             value = email,
             onValueChange = { email = it },
             label = "Email",
             leadingIcon = Icons.Default.Email,
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
         )
-        CustomTextField(
-            value = phoneNumber,
-            onValueChange = { phoneNumber = it },
-            label = "Phone Number",
-            leadingIcon = Icons.Default.Phone,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-        )
+
         CustomTextField(
             value = password,
             onValueChange = { password = it },
@@ -82,23 +58,19 @@ fun SignUpScreen() {
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
         )
-        CustomTextField(
-            value = confirmPassword,
-            onValueChange = { confirmPassword = it },
-            label = "Confirm Password",
-            leadingIcon = Icons.Default.Lock,
-            visualTransformation = PasswordVisualTransformation(),
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-        )
+
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+            TextButton(onClick = { /* Forgot password */ }) {
+                Text(text = "Forgot Password?")
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         Button(
             onClick = {
-                if (firstName.isNotEmpty() && lastName.isNotEmpty() && email.isNotEmpty() && phoneNumber.isNotEmpty()) {
-                    if (password == confirmPassword) {
-                        Toast.makeText(context, "Sign up Successfully", Toast.LENGTH_SHORT).show()
-                    } else {
-                        Toast.makeText(context, "Password does not match", Toast.LENGTH_SHORT).show()
-                    }
+                if (email.isNotBlank() && password.isNotBlank()) {
+                    Toast.makeText(context, "Login Successfully", Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(context, "Please fill all details", Toast.LENGTH_SHORT).show()
                 }
@@ -109,16 +81,15 @@ fun SignUpScreen() {
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(containerColor = colorResource(id = R.color.orange))
         ) {
-            Text(text = "Sign Up", color = Color.White)
+            Text(text = "Log In", color = Color.White)
         }
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(text = "Already have an account?")
-            TextButton(onClick = { /* Navigate to Login */ }) {
-                Text(text = "Log In", color = colorResource(id = R.color.orange))
+            Text(text = "Don't have an account?")
+            TextButton(onClick = { /* Navigate to Sign Up */ }) {
+                Text(text = "Sign Up", color = colorResource(id = R.color.orange))
             }
         }
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -143,7 +114,7 @@ fun SignUpScreen() {
                 modifier = Modifier.size(24.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text(text = "Sign Up with Google")
+            Text(text = "Log In with Google")
         }
     }
 }
