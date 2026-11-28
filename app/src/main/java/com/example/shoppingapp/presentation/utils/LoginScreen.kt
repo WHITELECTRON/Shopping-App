@@ -1,4 +1,4 @@
-package com.example.shopping.presentation.screens
+package com.example.shoppingapp.presentation
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -18,8 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.shopping.R
-import com.example.shopping.presentation.utils.CustomTextField
+import com.example.shoppingapp.R
 
 @Composable
 fun LoginScreen() {

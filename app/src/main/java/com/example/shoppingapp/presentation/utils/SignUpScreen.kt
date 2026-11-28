@@ -23,7 +23,9 @@ import androidx.compose.ui.unit.sp
 import com.example.shoppingapp.R
 
 @Composable
-fun SignUpScreen() {
+fun SignUpScreen(
+    onNavigateToLogin: () -> Unit = {}
+) {
     val context = LocalContext.current
     var firstName by remember { mutableStateOf("") }
     var lastName by remember { mutableStateOf("") }
@@ -38,13 +40,32 @@ fun SignUpScreen() {
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Slide bar / Tab Row button to switch between Sign Up and Log In
+        PrimaryTabRow(
+            selectedTabIndex = 0,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
+        ) {
+            Tab(
+                selected = true,
+                onClick = { /* Already on Sign Up */ },
+                text = { Text("Sign Up", fontWeight = FontWeight.Bold) }
+            )
+            Tab(
+                selected = false,
+                onClick = { onNavigateToLogin() },
+                text = { Text("Log In") }
+            )
+        }
+
         Text(
-            text = "Sign Up",
+            text = "Create Account",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .align(Alignment.Start)
-                .padding(vertical = 16.dp)
+                .padding(vertical = 8.dp)
         )
         CustomTextField(
             value = firstName,
@@ -114,7 +135,7 @@ fun SignUpScreen() {
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = "Already have an account?")
-            TextButton(onClick = { /* Navigate to Login */ }) {
+            TextButton(onClick = { onNavigateToLogin() }) {
                 Text(text = "Log In", color = colorResource(id = R.color.orange))
             }
         }
