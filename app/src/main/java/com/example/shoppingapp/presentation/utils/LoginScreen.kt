@@ -1,4 +1,4 @@
-package com.example.shoppingapp.presentation
+package com.example.shoppingapp.presentation.utils
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
