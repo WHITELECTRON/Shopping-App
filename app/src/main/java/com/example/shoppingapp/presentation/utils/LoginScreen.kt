@@ -1,6 +1,6 @@
+
 package com.example.shoppingapp.presentation.utils
 
-import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -11,20 +11,24 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.shoppingapp.R
+import com.example.shoppingapp.presentation.viewmodel.AuthViewModel
 
 @Composable
-fun LoginScreen() {
-    val context = LocalContext.current
+fun LoginScreen(
+    viewModel: AuthViewModel = hiltViewModel()
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+
+    val uiState by viewModel.uiState.collectAsState()
 
     Column(
         modifier = Modifier
@@ -33,6 +37,7 @@ fun LoginScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+
         Text(
             text = "Log In",
             fontSize = 24.sp,
@@ -41,12 +46,13 @@ fun LoginScreen() {
         )
 
         CustomTextField(
-
             value = email,
             onValueChange = { email = it },
             label = "Email",
             leadingIcon = Icons.Default.Email,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp)
         )
 
         CustomTextField(
@@ -55,10 +61,15 @@ fun LoginScreen() {
             label = "Password",
             leadingIcon = Icons.Default.Lock,
             visualTransformation = PasswordVisualTransformation(),
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp)
         )
 
-        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.CenterEnd
+        ) {
             TextButton(onClick = { /* Forgot password */ }) {
                 Text(text = "Forgot Password?")
             }
@@ -69,26 +80,54 @@ fun LoginScreen() {
         Button(
             onClick = {
                 if (email.isNotBlank() && password.isNotBlank()) {
-                    Toast.makeText(context, "Login Successfully", Toast.LENGTH_SHORT).show()
-                } else {
-                    Toast.makeText(context, "Please fill all details", Toast.LENGTH_SHORT).show()
+                    viewModel.signIn(email.trim(), password)
                 }
             },
+            enabled = !uiState.isLoading,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
             shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = colorResource(id = R.color.orange))
+            colors = ButtonDefaults.buttonColors(
+                containerColor = colorResource(id = R.color.orange)
+            )
         ) {
-            Text(text = "Log In", color = Color.White)
+            if (uiState.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(22.dp),
+                    color = Color.White,
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Text(text = "Log In", color = Color.White)
+            }
+        }
+
+        if (uiState.successMessage != null) {
+            Text(
+                text = uiState.successMessage!!,
+                color = Color(0xFF2E7D32)
+            )
+        }
+
+        if (uiState.errorMessage != null) {
+            Text(
+                text = uiState.errorMessage!!,
+                color = MaterialTheme.colorScheme.error
+            )
         }
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = "Don't have an account?")
+
             TextButton(onClick = { /* Navigate to Sign Up */ }) {
-                Text(text = "Sign Up", color = colorResource(id = R.color.orange))
+                Text(
+                    text = "Sign Up",
+                    color = colorResource(id = R.color.orange)
+                )
             }
         }
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -96,7 +135,10 @@ fun LoginScreen() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             HorizontalDivider(modifier = Modifier.weight(1f))
-            Text(text = "OR", modifier = Modifier.padding(horizontal = 8.dp))
+            Text(
+                text = "OR",
+                modifier = Modifier.padding(horizontal = 8.dp)
+            )
             HorizontalDivider(modifier = Modifier.weight(1f))
         }
 
@@ -112,7 +154,9 @@ fun LoginScreen() {
                 contentDescription = null,
                 modifier = Modifier.size(24.dp)
             )
+
             Spacer(modifier = Modifier.width(8.dp))
+
             Text(text = "Log In with Google")
         }
     }
