@@ -1,3 +1,7 @@
-package com.example.shoppingapp.domain.models
-
-data class CategoryDataModels()
+// domain/models/CategoryDataModels.kt
+data class CategoryDataModels(
+    val name: String = "",
+    val date: Long = System.currentTimeMillis(),
+    val createdBy: String = "",
+    val categoryImage: String = ""
+)
