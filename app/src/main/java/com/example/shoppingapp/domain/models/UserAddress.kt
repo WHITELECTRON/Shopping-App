@@ -1,4 +1,5 @@
-// domain/models/UserAddress.kt
+package com.example.shoppingapp.domain.models
+
 data class UserAddress(
     val firstName: String = "",
     val lastName: String = "",

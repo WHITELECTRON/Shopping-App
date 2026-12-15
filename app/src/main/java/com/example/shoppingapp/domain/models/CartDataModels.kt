@@ -1,4 +1,5 @@
-// domain/models/CartDataModels.kt
+package com.example.shoppingapp.domain.models
+
 data class CartDataModels(
     val productId: String = "",
     val name: String = "",

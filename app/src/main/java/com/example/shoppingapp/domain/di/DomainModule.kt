@@ -11,10 +11,4 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DomainModule {
-
-//    @Provides
-//    @Singleton
-//    fun provideAuthRepository(supabaseClient: SupabaseClient): AuthRepository {
-//        return AuthRepository(supabaseClient)
-//    }
-//}
+}

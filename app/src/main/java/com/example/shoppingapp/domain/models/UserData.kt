@@ -1,6 +1,5 @@
-import androidx.compose.runtime.mutableStateMapOf
+package com.example.shoppingapp.domain.models
 
-// domain/models/UserData.kt
 data class UserData(
     val firstName: String = "",
     val lastName: String = "",
@@ -11,7 +10,7 @@ data class UserData(
     val profileImage: String = ""
 ) {
     fun toMap(): Map<String, Any> {
-        val map = mutableStateMapOf<String, Any>()
+        val map = mutableMapOf<String, Any>()
         map["firstName"] = firstName
         map["lastName"] = lastName
         map["email"] = email

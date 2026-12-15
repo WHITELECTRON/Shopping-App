@@ -1,6 +1,7 @@
+package com.example.shoppingapp.domain.models
+
 import kotlinx.serialization.Serializable
 
-// domain/models/ProductDataModels.kt
 @Serializable
 data class ProductDataModels(
     val name: String = "",
