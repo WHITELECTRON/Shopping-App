@@ -1,3 +1,5 @@
+import kotlinx.serialization.Serializable
+
 // domain/models/ProductDataModels.kt
 @Serializable
 data class ProductDataModels(
