@@ -1,14 +1,18 @@
 package com.example.shoppingapp.domain.di
 
-import com.example.shoppingapp.data.repository.AuthRepository
+import com.example.shoppingapp.data.repository.RepoImpl
+import com.example.shoppingapp.domain.repo.Repo
+import dagger.Binds
 import dagger.Module
-import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import io.github.jan.supabase.SupabaseClient
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object DomainModule {
+abstract class DomainModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindRepo(repoImpl: RepoImpl): Repo
 }

@@ -13,6 +13,10 @@ class GetBannerUseCase @Inject constructor(
         return repo.getBanner()
     }
 
+    fun getBanner(): Flow<ResultState<List<BannerDataModels>>> {
+        return repo.getBanner()
+    }
+
     fun getBannerUseCase(): Flow<ResultState<List<BannerDataModels>>> {
         return repo.getBanner()
     }

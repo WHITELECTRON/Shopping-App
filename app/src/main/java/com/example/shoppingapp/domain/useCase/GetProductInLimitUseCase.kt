@@ -16,4 +16,8 @@ class GetProductInLimitUseCase @Inject constructor(
     fun getProductLimit(): Flow<ResultState<List<ProductDataModels>>> {
         return repo.getProductsInLimit()
     }
+
+    fun getProductsInLimit(): Flow<ResultState<List<ProductDataModels>>> {
+        return repo.getProductsInLimit()
+    }
 }
