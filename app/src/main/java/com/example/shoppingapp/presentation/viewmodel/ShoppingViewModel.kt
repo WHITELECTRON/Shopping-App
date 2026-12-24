@@ -3,8 +3,6 @@ package com.example.shoppingapp.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.shoppingapp.common.ResultState
-import com.example.shoppingapp.domain.models.BannerDataModels
-import com.example.shoppingapp.domain.models.ProductDataModels
 import com.example.shoppingapp.domain.useCase.GetBannerUseCase
 import com.example.shoppingapp.domain.useCase.GetProductInLimitUseCase
 import io.github.jan.supabase.auth.Auth
@@ -16,15 +14,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-data class HomeUiState(
-    val isLoading: Boolean = true,
-    val errorMessage: String? = null,
-    val banners: List<BannerDataModels> = emptyList(),
-    val products: List<ProductDataModels> = emptyList(),
-    val showLogOutDialog: Boolean = false,
-    val showRegistrationSuccessDialog: Boolean = false
-)
 
 @HiltViewModel
 class ShoppingViewModel @Inject constructor(
